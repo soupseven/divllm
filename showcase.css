@@ -1,0 +1,409 @@
+:root {
+  color-scheme: light;
+  --bg: #f4efe6;
+  --panel: rgba(255, 251, 245, 0.88);
+  --panel-strong: rgba(255, 255, 255, 0.82);
+  --text: #1f2a37;
+  --muted: #61707d;
+  --line: rgba(31, 42, 55, 0.12);
+  --line-strong: rgba(31, 42, 55, 0.18);
+  --primary: #c45a2b;
+  --secondary: #166b70;
+  --accent: #d3a03f;
+  font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  color: var(--text);
+  background:
+    radial-gradient(circle at top left, rgba(196, 90, 43, 0.13), transparent 26%),
+    radial-gradient(circle at right 10%, rgba(22, 107, 112, 0.12), transparent 24%),
+    linear-gradient(180deg, #faf7f2 0%, var(--bg) 100%);
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+.page-shell {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 36px 24px 56px;
+}
+
+.hero,
+.section,
+.experiment-block {
+  border: 1px solid var(--line);
+  border-radius: 28px;
+  background: var(--panel);
+  backdrop-filter: blur(12px);
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(280px, 0.9fr);
+  gap: 24px;
+  padding: 28px;
+  margin-bottom: 20px;
+}
+
+.hero h1,
+.section h2,
+.experiment-head h3 {
+  margin: 0;
+}
+
+.hero h1 {
+  font-size: clamp(2rem, 3vw, 3rem);
+  line-height: 1.15;
+}
+
+.hero-text,
+.section-text,
+.experiment-head p {
+  color: var(--muted);
+  line-height: 1.75;
+}
+
+.hero-text {
+  max-width: 760px;
+  font-size: 1rem;
+}
+
+.eyebrow {
+  margin: 0 0 10px;
+  color: var(--primary);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.hero-panel,
+.summary-grid,
+.module-grid,
+.sample-grid,
+.mini-metrics {
+  display: grid;
+  gap: 14px;
+}
+
+.hero-panel {
+  align-content: start;
+}
+
+.metric-card,
+.mini-metric,
+.module-card,
+.sample-card,
+.note-card {
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--panel-strong);
+}
+
+.metric-card,
+.mini-metric,
+.sample-card,
+.note-card {
+  padding: 16px;
+}
+
+.metric-card span,
+.mini-metric span {
+  display: block;
+  color: var(--muted);
+  font-size: 14px;
+  margin-bottom: 8px;
+}
+
+.metric-card strong,
+.mini-metric strong {
+  display: block;
+  font-size: clamp(1.35rem, 2vw, 2rem);
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+
+.section {
+  padding: 24px;
+  margin-bottom: 20px;
+}
+
+.section-header {
+  margin-bottom: 18px;
+}
+
+.summary-grid {
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+}
+
+.architecture-figure {
+  margin-bottom: 18px;
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.8);
+}
+
+.stack-diagram {
+  display: grid;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.stack-step {
+  position: relative;
+  padding: 16px 18px;
+  border-left: 4px solid var(--primary);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.68);
+}
+
+.stack-step::after {
+  content: "";
+  position: absolute;
+  left: 22px;
+  bottom: -12px;
+  width: 2px;
+  height: 12px;
+  background: rgba(31, 42, 55, 0.18);
+}
+
+.stack-step:last-child::after {
+  display: none;
+}
+
+.stack-step h3 {
+  margin: 0 0 6px;
+  font-size: 18px;
+}
+
+.stack-step p {
+  margin: 0;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+.module-grid {
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+}
+
+.module-card {
+  overflow: hidden;
+}
+
+.module-head {
+  padding: 16px 18px;
+  background: linear-gradient(135deg, rgba(22, 107, 112, 0.12), rgba(211, 160, 63, 0.14));
+  border-bottom: 1px solid var(--line);
+}
+
+.module-head h3 {
+  margin: 0 0 6px;
+}
+
+.module-head p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.module-body {
+  padding: 12px 18px 18px;
+}
+
+.module-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px dashed rgba(31, 42, 55, 0.1);
+}
+
+.module-row:last-child {
+  border-bottom: 0;
+}
+
+.module-row small {
+  display: block;
+  color: var(--muted);
+  margin-top: 4px;
+  overflow-wrap: anywhere;
+}
+
+.module-row div:last-child {
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.module-total {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line-strong);
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  font-weight: 700;
+}
+
+.notes {
+  display: grid;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.note-card {
+  line-height: 1.7;
+}
+
+.experiment-block {
+  padding: 20px;
+  margin-bottom: 18px;
+}
+
+.experiment-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  align-items: start;
+  margin-bottom: 14px;
+}
+
+.mini-metrics {
+  grid-template-columns: repeat(2, minmax(160px, 1fr));
+}
+
+.table-wrap {
+  overflow-x: auto;
+  border: 1px solid rgba(31, 42, 55, 0.08);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.72);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: 12px 10px;
+  text-align: left;
+  border-bottom: 1px solid rgba(31, 42, 55, 0.08);
+  vertical-align: top;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+th {
+  color: var(--muted);
+  font-size: 14px;
+  background: rgba(31, 42, 55, 0.03);
+}
+
+.sample-grid {
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+}
+
+.sample-card h4 {
+  margin: 0 0 8px;
+  font-size: 20px;
+}
+
+.sample-meta {
+  color: var(--muted);
+  font-size: 14px;
+  margin-bottom: 12px;
+}
+
+.summary-list {
+  display: grid;
+  gap: 10px;
+}
+
+.summary-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: start;
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: rgba(31, 42, 55, 0.04);
+}
+
+.summary-row span {
+  color: var(--muted);
+}
+
+.summary-row strong {
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.sample-excerpt {
+  margin-top: 12px;
+  padding: 12px;
+  border-radius: 14px;
+  background: rgba(31, 42, 55, 0.04);
+  color: var(--muted);
+  line-height: 1.72;
+}
+
+.sample-output-block {
+  margin-top: 12px;
+  padding: 12px;
+  border-radius: 14px;
+  background: rgba(31, 42, 55, 0.04);
+}
+
+.sample-output-block strong {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--text);
+}
+
+.sample-output-block p {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.72;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 980px) {
+  .hero,
+  .experiment-head {
+    grid-template-columns: 1fr;
+    flex-direction: column;
+  }
+
+  .mini-metrics {
+    width: 100%;
+  }
+}
+
+@media (max-width: 640px) {
+  .page-shell {
+    padding: 20px 14px 40px;
+  }
+
+  .section,
+  .experiment-block,
+  .hero {
+    padding: 18px;
+    border-radius: 22px;
+  }
+
+  .summary-grid,
+  .module-grid,
+  .sample-grid {
+    grid-template-columns: 1fr;
+  }
+}

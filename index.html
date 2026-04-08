@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>轻量级大模型项目展示页</title>
+    <link rel="stylesheet" href="./showcase.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">LLM Project Showcase</p>
+          <h1>轻量级大模型架构、参数与实验结果展示</h1>
+          <p class="hero-text">
+            页面集中展示模型结构设计、核心参数配置以及关键推理实验结果，便于快速了解项目实现思路、工程优化点和实际效果。
+          </p>
+        </div>
+        <div class="hero-panel" id="hero-summary"></div>
+      </header>
+
+      <section class="section">
+        <div class="section-header">
+          <div>
+            <p class="eyebrow">Architecture</p>
+            <h2>整体结构</h2>
+          </div>
+        </div>
+        <div class="architecture-figure">
+          <img src="./LLM-structure.jpg" alt="LLM architecture diagram" />
+        </div>
+        <div class="stack-diagram" id="stack-diagram"></div>
+        <div class="summary-grid" id="architecture-summary"></div>
+      </section>
+
+      <section class="section">
+        <div class="section-header">
+          <div>
+            <p class="eyebrow">Layer Params</p>
+            <h2>各层模块参数</h2>
+            <p class="section-text">下表按单个 Transformer Block 内部模块拆解参数量，便于快速判断 Attention 和 MLP 的占比。</p>
+          </div>
+        </div>
+        <div class="module-grid" id="module-grid"></div>
+        <div class="notes" id="architecture-notes"></div>
+      </section>
+
+      <section class="section">
+        <div class="section-header">
+          <div>
+            <p class="eyebrow">Experiments</p>
+            <h2>实验结果</h2>
+            <p class="section-text">汇总 KV Cache、采样策略、上下文长度等实验结果，用于展示推理性能、输出行为和工程优化效果。</p>
+          </div>
+        </div>
+
+        <div class="experiment-block">
+          <div class="experiment-head">
+            <div>
+              <h3>KV Cache 实验</h3>
+              <p id="kv-meta"></p>
+            </div>
+            <div class="mini-metrics" id="kv-highlights"></div>
+          </div>
+          <div class="table-wrap">
+            <table id="kv-table"></table>
+          </div>
+        </div>
+
+        <div class="experiment-block">
+          <div class="experiment-head">
+            <div>
+              <h3>采样策略实验</h3>
+              <p id="sampling-meta"></p>
+            </div>
+          </div>
+          <div class="sample-grid" id="sampling-grid"></div>
+        </div>
+
+        <div class="experiment-block">
+          <div class="experiment-head">
+            <div>
+              <h3>上下文长度实验</h3>
+              <p id="context-meta"></p>
+            </div>
+            <div class="mini-metrics" id="context-highlights"></div>
+          </div>
+          <div class="table-wrap">
+            <table id="context-table"></table>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <script src="./showcase-data.js"></script>
+    <script src="./showcase.js"></script>
+  </body>
+</html>
